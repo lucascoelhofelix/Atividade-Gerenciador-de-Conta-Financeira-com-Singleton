@@ -1,82 +1,98 @@
 import java.util.HashMap;
 import java.util.Map;
+
 public class AccountManager {
-private static AccountManager instancia; // única instância
-private Map<String, Double> contas = new HashMap<>();
-private String contaId; // exemplo seguindo seu padrão
-// Construtor privado
-private AccountManager(String contaId) {
-this.contaId = contaId;
-contas.put(contaId, 0.0); // cria conta com saldo inicial 0
-}
-// Sempre retorna a mesma instância
-public static AccountManager getInstance(String contaId) {
-if (instancia == null) {
-instancia = new AccountManager(contaId);
-}
-return instancia;
-}
-// Getter
-public String getContaId() {
-return this.contaId;
-}
-// Criar conta adicional
-public void criarConta(String contaId, double saldoInicial) {
-if (!contas.containsKey(contaId)) {
-contas.put(contaId, saldoInicial);
-System.out.println("Conta criada: " + contaId + " | Saldo inicial: R$" + saldoInicial);
-} else {
-System.out.println("Conta " + contaId + " já existe!");
-}
-}
-// Depositar
-public void depositar(String contaId, double valor) {
-if (contas.containsKey(contaId)) {
-contas.put(contaId, contas.get(contaId) + valor);
-System.out.println("Depósito de R$" + valor + " na conta " + contaId);
-} else {
-System.out.println("Conta não encontrada!");
-}
-}
-// Sacar
-public void sacar(String contaId, double valor) {
-if (contas.containsKey(contaId)) {
-double saldoAtual = contas.get(contaId);
-if (valor <= saldoAtual) {
-contas.put(contaId, saldoAtual - valor);
-System.out.println("Saque de R$" + valor + " na conta " + contaId);
-} else {
-System.out.println("Saldo insuficiente!");
-}
-}
-// Ver saldo
-public void verSaldo(String contaId) {
-if (contas.containsKey(contaId)) {
-System.out.println("Saldo da conta " + contaId + ": R$" + contas.get(contaId));
-} else {
-System.out.println("Conta não encontrada!");
-}
-}
-// Listar contas
-public void listarContasAtivas() {
-System.out.println("\n--- Contas Ativas ---");
-for (Map.Entry<String, Double> entry : contas.entrySet()) {
-System.out.println("Conta: " + entry.getKey() + " | Saldo: R$" + entry.getValue());
-}
-}
-// Classe de Teste interna
-public static class Teste {
-public static void main(String[] args) {
-AccountManager a1 = AccountManager.getInstance("001");
-a1.depositar("001", 500);
-a1.verSaldo("001");
-AccountManager a2 = AccountManager.getInstance("002");
-a2.criarConta("002", 1000);
-a2.sacar("002", 200);
-a1.listarContasAtivas();
-// Mostrar que é Singleton
-System.out.println("\nMesmo objeto? " + (a1 == a2));
-System.out.println("Conta principal registrada na instância: " + a1.getContaId());
-}
-}
+    private static AccountManager instancia; // única instância
+    private Map<String, Double> contas = new HashMap<>();
+    private String contaId; // exemplo seguindo seu padrão
+
+    // Construtor privado
+    private AccountManager(String contaId) {
+        this.contaId = contaId;
+        contas.put(contaId, 0.0); // cria conta com saldo inicial 0
+    }
+
+    // Sempre retorna a mesma instância
+    public static AccountManager getInstance(String contaId) {
+        if (instancia == null) {
+            instancia = new AccountManager(contaId);
+        }
+        return instancia;
+    }
+
+    // Getter
+    public String getContaId() {
+        return this.contaId;
+    }
+
+    // Criar conta adicional
+    public void criarConta(String contaId, double saldoInicial) {
+        if (!contas.containsKey(contaId)) {
+            contas.put(contaId, saldoInicial);
+            System.out.println("Conta criada: " + contaId + " | Saldo inicial: R$" + saldoInicial);
+        } else {
+            System.out.println("Conta " + contaId + " já existe!");
+        }
+    }
+
+    // Depositar
+    public void depositar(String contaId, double valor) {
+        if (contas.containsKey(contaId)) {
+            contas.put(contaId, contas.get(contaId) + valor);
+            System.out.println("Depósito de R$" + valor + " na conta " + contaId);
+        } else {
+            System.out.println("Conta não encontrada!");
+        }
+    }
+
+    // Sacar
+    public void sacar(String contaId, double valor) {
+        if (contas.containsKey(contaId)) {
+            double saldoAtual = contas.get(contaId);
+            if (valor <= saldoAtual) {
+                contas.put(contaId, saldoAtual - valor);
+                System.out.println("Saque de R$" + valor + " na conta " + contaId);
+            } else {
+                System.out.println("Saldo insuficiente!");
+            }
+        } else {
+            System.out.println("Conta não encontrada!");
+        }
+    }
+
+    // Ver saldo
+    public void verSaldo(String contaId) {
+        if (contas.containsKey(contaId)) {
+            System.out.println("Saldo da conta " + contaId + ": R$" + contas.get(contaId));
+        } else {
+            System.out.println("Conta não encontrada!");
+        }
+    }
+
+    // Listar contas
+    public void listarContasAtivas() {
+        System.out.println("\n--- Contas Ativas ---");
+        for (Map.Entry<String, Double> entry : contas.entrySet()) {
+            System.out.println("Conta: " + entry.getKey() + " | Saldo: R$" + entry.getValue());
+        }
+    }
+
+    // Classe de Teste interna
+    public static class Teste {
+        public static void main(String[] args) {
+            AccountManager a1 = AccountManager.getInstance("001");
+            a1.depositar("001", 500);
+            a1.verSaldo("001");
+
+            AccountManager a2 = AccountManager.getInstance("002");
+            a2.criarConta("002", 1000);
+            a2.sacar("002", 200);
+
+            a1.listarContasAtivas();
+
+            // Mostrar que é Singleton
+            System.out.println("\nMesmo objeto? " + (a1 == a2));
+            System.out.println("Conta principal registrada na instância: " + a1.getContaId());
+        }
+    }
 }
